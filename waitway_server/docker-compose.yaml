@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: waitway
+      POSTGRES_PASSWORD: "S0Z6lPG7-LwjWVkf2RMSCYgEpUvZMDUZ"
+    volumes:
+      - waitway_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: waitway_test
+      POSTGRES_PASSWORD: "fE-FC9sxLaSMv0uI7-EmZGrUOEzkbnZQ"
+    volumes:
+      - waitway_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  waitway_data:
+  waitway_test_data:
