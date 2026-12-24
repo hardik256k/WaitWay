@@ -73,8 +73,9 @@ class WaitEstimationService {
         .firstOrNull;
 
     final recentReports = sorted.where((r) {
-      final diffMinutes =
-          referenceTime.difference(r.reportedAt.toUtc()).inMinutes;
+      final diffMinutes = referenceTime
+          .difference(r.reportedAt.toUtc())
+          .inMinutes;
       return diffMinutes <= activeFreshnessWindow.inMinutes &&
           diffMinutes >= -5;
     }).toList();
@@ -331,9 +332,7 @@ class WaitEstimationService {
         ? '${_formatHourRange(peakStart)} – ${_formatHourRange(peakEnd)}'
         : null;
 
-    final demoNote = includesDemoData
-        ? ' (includes seeded demo history)'
-        : '';
+    final demoNote = includesDemoData ? ' (includes seeded demo history)' : '';
 
     return HistoricalSummary(
       placeId: placeId,

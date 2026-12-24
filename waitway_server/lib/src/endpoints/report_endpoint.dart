@@ -62,9 +62,10 @@ class ReportEndpoint extends Endpoint {
       );
     }
 
-    final minutes = (elapsedSeconds / 60.0)
-        .round()
-        .clamp(0, WaitEstimationService.maxReportMinutesAllowed);
+    final minutes = (elapsedSeconds / 60.0).round().clamp(
+      0,
+      WaitEstimationService.maxReportMinutesAllowed,
+    );
     final now = DateTime.now().toUtc();
     final trimmedNote = _normalizeNote(note);
 

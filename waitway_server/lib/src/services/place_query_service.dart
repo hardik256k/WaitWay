@@ -103,8 +103,7 @@ class PlaceQueryService {
     DateTime? now,
   }) async {
     final allSummaries = await listPlaceSummaries(session, now: now);
-    final target =
-        allSummaries.where((s) => s.place.id == placeId).firstOrNull;
+    final target = allSummaries.where((s) => s.place.id == placeId).firstOrNull;
     if (target == null) return null;
 
     final reports = await QueueReport.db.find(
@@ -139,8 +138,7 @@ class PlaceQueryService {
     DateTime? now,
   }) async {
     final allSummaries = await listPlaceSummaries(session, now: now);
-    final target =
-        allSummaries.where((s) => s.place.id == placeId).firstOrNull;
+    final target = allSummaries.where((s) => s.place.id == placeId).firstOrNull;
     if (target == null) return [];
     return estimationService.findComparableAlternatives(
       target: target,
@@ -163,20 +161,22 @@ class PlaceQueryService {
 
     final overviews = <CategoryOverview>[];
     for (final category in categories) {
-      final matching =
-          allSummaries.where((s) => s.category.id == category.id).toList();
-      final available = matching
-          .where(
-            (s) =>
-                s.estimate.status == EstimateStatus.available &&
-                s.estimate.estimatedMinutes != null,
-          )
-          .toList()
-        ..sort(
-          (a, b) => a.estimate.estimatedMinutes!.compareTo(
-            b.estimate.estimatedMinutes!,
-          ),
-        );
+      final matching = allSummaries
+          .where((s) => s.category.id == category.id)
+          .toList();
+      final available =
+          matching
+              .where(
+                (s) =>
+                    s.estimate.status == EstimateStatus.available &&
+                    s.estimate.estimatedMinutes != null,
+              )
+              .toList()
+            ..sort(
+              (a, b) => a.estimate.estimatedMinutes!.compareTo(
+                b.estimate.estimatedMinutes!,
+              ),
+            );
       final quieter = available
           .where((s) => s.estimate.estimatedMinutes! <= 8)
           .toList();
