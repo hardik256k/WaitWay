@@ -1,0 +1,7 @@
+### Crowd density level reported by a visitor or demonstration staff user.
+enum: CrowdLevel
+serialized: byName
+values:
+  - noQueue
+  - shortQueue
+  - longQueue

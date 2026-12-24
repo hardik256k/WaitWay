@@ -1,0 +1,7 @@
+### Full detail payload for a place page.
+class: PlaceDetail
+fields:
+  summary: PlaceSummary
+  recentReports: List<QueueReport>
+  historicalSummary: HistoricalSummary
+  alternatives: List<SmartAlternative>

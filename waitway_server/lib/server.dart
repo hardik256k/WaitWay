@@ -4,6 +4,7 @@ import 'package:serverpod_cloud_storage/serverpod_cloud_storage.dart';
 
 import 'src/cache_busting.dart';
 import 'src/generated/serverpod.dart';
+import 'src/services/demo_seed_service.dart';
 import 'src/web/routes/app_config_route.dart';
 
 /// The starting point of the Serverpod server.
@@ -79,4 +80,21 @@ void run(List<String> args) async {
 
   // Start the server.
   await pod.start();
+
+  // Seed fictional demo categories, places, and sample reports idempotently.
+  if (!args.contains('--role=maintenance') && !args.contains('maintenance')) {
+    final session = await pod.createSession();
+    try {
+      await const DemoSeedService().seedIfNeeded(session);
+    } catch (error, stackTrace) {
+      session.log(
+        'Failed to seed demo data on startup: $error',
+        level: LogLevel.warning,
+        exception: error,
+        stackTrace: stackTrace,
+      );
+    } finally {
+      await session.close();
+    }
+  }
 }

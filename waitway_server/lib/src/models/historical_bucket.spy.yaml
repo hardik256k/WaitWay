@@ -1,0 +1,8 @@
+### Aggregated historical wait data for one hour-of-day bucket.
+class: HistoricalBucket
+fields:
+  hourOfDay: int
+  label: String
+  averageMinutes: double?
+  observationCount: int
+  dominantCrowdLevel: CrowdLevel?

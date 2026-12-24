@@ -1,0 +1,8 @@
+### Category stats card data for the home dashboard.
+class: CategoryOverview
+fields:
+  category: Category
+  placeCount: int
+  quieterCount: int
+  lowestWaitMinutes: int?
+  topPlaceName: String?

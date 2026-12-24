@@ -1,0 +1,7 @@
+### Freshness and availability status of a calculated wait estimate.
+enum: EstimateStatus
+serialized: byName
+values:
+  - available
+  - stale
+  - insufficientData

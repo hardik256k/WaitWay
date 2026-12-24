@@ -1,0 +1,7 @@
+### Combined place, category, estimate, and recent reports view model.
+class: PlaceSummary
+fields:
+  place: Place
+  category: Category
+  estimate: WaitEstimate
+  recentReports: List<QueueReport>

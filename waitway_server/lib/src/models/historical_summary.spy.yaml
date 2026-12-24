@@ -1,0 +1,16 @@
+### Historical hourly wait profile and best time to visit recommendation.
+class: HistoricalSummary
+fields:
+  placeId: int
+  hasEnoughData: bool
+  totalMeasuredObservations: int
+  minimumRequiredObservations: int
+  buckets: List<HistoricalBucket>
+  bestWindowStartHour: int?
+  bestWindowEndHour: int?
+  bestWindowLabel: String?
+  bestWindowAverageMinutes: int?
+  peakWindowLabel: String?
+  peakWindowAverageMinutes: int?
+  summaryMessage: String
+  includesDemoData: bool

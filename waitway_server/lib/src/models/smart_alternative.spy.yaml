@@ -1,0 +1,7 @@
+### Comparable lower-wait alternative place with supporting evidence.
+class: SmartAlternative
+fields:
+  placeSummary: PlaceSummary
+  minutesSaved: int
+  sameServiceMatch: bool
+  reason: String

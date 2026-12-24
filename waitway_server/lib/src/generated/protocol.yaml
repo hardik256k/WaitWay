@@ -1,2 +1,17 @@
-greeting:
-  - hello:
+place:
+  - refreshDemoSamples:
+  - getHomeDashboard:
+  - getCategories:
+  - listPlaces:
+  - searchPlaces:
+  - getPlaceDetails:
+  - findAlternatives:
+report:
+  - submitQuickReport:
+  - submitTimedReport:
+  - submitStaffUpdate:
+  - getWaitEstimate:
+  - getHistoricalSummary:
+  - getRecentReports:
+seed:
+  - seedDemoData:

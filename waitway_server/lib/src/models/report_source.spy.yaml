@@ -1,0 +1,8 @@
+### Origin of a queue observation report.
+enum: ReportSource
+serialized: byName
+values:
+  - quickReport
+  - queueTimer
+  - staffUpdate
+  - demoSeed

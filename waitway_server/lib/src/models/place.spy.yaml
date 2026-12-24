@@ -1,0 +1,20 @@
+### A physical location or service counter tracked by WaitWay.
+class: Place
+table: place
+fields:
+  slug: String
+  name: String
+  categoryId: int, relation(parent=category)
+  serviceType: String
+  addressArea: String
+  city: String
+  description: String
+  operatingHours: String
+  isDemoData: bool
+  createdAt: DateTime
+indexes:
+  place_slug_idx:
+    fields: slug
+    unique: true
+  place_category_idx:
+    fields: categoryId

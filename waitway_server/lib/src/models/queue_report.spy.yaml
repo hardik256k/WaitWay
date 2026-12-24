@@ -1,0 +1,15 @@
+### A crowd or timed wait observation submitted for a place.
+class: QueueReport
+table: queue_report
+fields:
+  placeId: int, relation(parent=place)
+  crowdLevel: CrowdLevel
+  waitMinutes: int?
+  hasMeasuredWait: bool
+  source: ReportSource
+  isDemoData: bool
+  note: String?
+  reportedAt: DateTime
+indexes:
+  queue_report_place_time_idx:
+    fields: placeId, reportedAt

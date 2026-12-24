@@ -1,0 +1,14 @@
+### One of the six service categories supported by WaitWay.
+class: Category
+table: category
+fields:
+  slug: String
+  name: String
+  hindiName: String
+  description: String
+  iconKey: String
+  sortOrder: int
+indexes:
+  category_slug_idx:
+    fields: slug
+    unique: true

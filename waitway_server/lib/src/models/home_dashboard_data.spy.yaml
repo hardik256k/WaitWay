@@ -1,0 +1,8 @@
+### Aggregated home dashboard payload.
+class: HomeDashboardData
+fields:
+  categoryOverviews: List<CategoryOverview>
+  recentlyUpdated: List<PlaceSummary>
+  quieterOptions: List<PlaceSummary>
+  totalPlaces: int
+  totalReports: int

@@ -1,0 +1,20 @@
+### Computed wait estimate and freshness metadata for a place.
+class: WaitEstimate
+fields:
+  placeId: int
+  status: EstimateStatus
+  estimatedMinutes: int?
+  minMinutes: int?
+  maxMinutes: int?
+  latestCrowdLevel: CrowdLevel?
+  measuredReportCount: int
+  crowdOnlyReportCount: int
+  recentReportCount: int
+  allTimeReportCount: int
+  lastReportedAt: DateTime?
+  lastMeasuredAt: DateTime?
+  freshnessMinutes: int?
+  freshnessLabel: String
+  confidenceLabel: String
+  hasDemoData: bool
+  hasLiveUserReports: bool
